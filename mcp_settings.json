@@ -1,0 +1,28 @@
+{
+    "mcpServers":{
+        "n8n-mcp":{
+            "command":"npx",
+            "args":["-y","n8n-mcp@2.12.2"],
+            "env":{
+                "MCP_MODE":"stdio",
+                "LOG_LEVEL":"error",
+                "DISABLE_CONSOLE_OUTPUT":"true"
+                },
+            "disabled":true,
+            "alwaysAllow":[]
+            },
+        "searxng-mcp": {
+            "command": "docker",
+            "args": [
+                "run", "-i", "--rm",
+                "--name", "searxng-mcp",
+                "--network", "linuxserver",
+                "-e", "SEARXNG_URL",
+                "isokoliuk/mcp-searxng:latest"
+            ],
+            "env": {
+                "SEARXNG_URL": "http://searxng:8080"
+                }
+        }
+    }
+}
